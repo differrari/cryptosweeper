@@ -108,7 +108,7 @@ uint8_t count_neighbors(uint8_t x, uint8_t y){
 
 void uncover_xy(uint8_t x, uint8_t y){
     uint16_t index = INDEX(x,y);
-    if (field[index].uncovered) return;
+    if (field[index].uncovered || field[index].flag) return;
     field[index].uncovered = 1;
     uint8_t n = count_neighbors(x, y);
     field[index].neighbors = min(8,n);
